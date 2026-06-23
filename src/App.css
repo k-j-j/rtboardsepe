@@ -1,38 +1,296 @@
-.App {
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6f8;
+}
+
+.header {
+  padding: 20px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.header h2 {
+  margin: 0 0 10px;
+}
+
+.header button {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.auth-box {
+  width: 360px;
+  margin: 100px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.auth-box h2 {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.auth-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.auth-box button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #ff4d4d;
+  color: #fff;
+  cursor: pointer;
+}
+
+.auth-box p {
+  text-align: center;
+  cursor: pointer;
+  color: #555;
+}
+
+.product-wrap {
+  width: calc(100% - 250px);
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-name {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.product-price {
+  margin-top: 6px;
+  color: #555;
+  font-size: 14px;
+}
+
+.cart-btn {
+  margin-top: 10px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+  position: absolute;
+  right:0;
+  top:190px;
+}
+
+#cartBox {
+  position: fixed;
+  right: 20px;
+  top: 100px;
+  width: 220px;
+  max-height: 70vh;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,.2);
+}
+
+.clear-btn {
+  border: none;
+  background: #ff4d4f;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.cart-item {
+  border-bottom: 1px solid #eee;
+  padding: 8px 0;
+}
+
+.cart-item button {
+  margin: 4px;
+}
+
+.total {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.auth-box button,
+.auth-btn-group button {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 8px;
+  background: #ff4b4f;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* .auth-box button:hover,
+.auth-btn-group button:hover,
+.back-login-btn:hover {
+  background: #ff4b4f;
+} */
+
+.auth-btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.auth-btn-group button {
+  flex: 1;
+}
+
+
+.back-login-btn {
+  width: 100%;
+  height: 45px;
+  border: none;
+  background: transparent!important;
+  color: #222;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  color:#333!important;
+}
+
+
+.board-wrap {
+  width: calc(100% - 300px);
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.board-write {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.board-write input,
+.board-write textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.board-write textarea {
+  height: 120px;
+  resize: none;
+}
+
+.board-write button {
+  width: 100%;
+  height: 45px;
+  border: none;
+  background: #ff4b4f;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.board-item {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.08);
+}
+
+.board-item h3 {
+  margin: 0 0 10px;
+}
+
+.writer,
+.date {
+  color: #777;
+  font-size: 13px;
+}
+
+.board-item button {
+  margin-top: 10px;
+  border: none;
+  background: #ff4b4f;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media(max-width: 768px) {
+  .product-wrap {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #cartBox {
+    right: 10px;
+    top: 80px;
+    width: 200px;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.top-menu {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+}
+
+.top-menu button {
+  border: none;
+  background: #eee;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.top-menu button.active {
+  background: #ff4b4f;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.top-menu span {
+  margin-left: 10px;
+  font-weight: bold;
 }
